@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Juz Amma jar</title>
+<meta name="claude:search" content="A family app for memorising Juz Amma. Children pick a sura, read its meaning in Arabic and English, record themselves, and collect money in a glass jar. Parents listen, mark the spoken test, see progress for all 37 suras and record cash paid.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حصالة جزء عم">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="preload" href="amiri.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Amiri Quran';src:url(amiri.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Baloo Bhaijaan 2';src:url(baloo.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Baloo Bhaijaan 2';src:url(baloo-ar.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2222);--soft:light-dark(#e8f5f3,#143131);--ink:light-dark(#10302f,#eaf6f4);--dim:light-dark(#4c6b69,#a3c4c0);--band:light-dark(#0b6e6e,#0a4a4b);--gold:#ffbd2e;--red:light-dark(#c42847,#ff8398);--line:light-dark(#c9e2de,#28504f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Baloo Bhaijaan 2',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,6vw,46px);line-height:1.1}h2{font-size:25px;line-height:1.2;margin:30px 0 12px}h3{font-size:19px}
+.w{max-width:1100px;margin:auto;padding:0 18px}.band{background:var(--band);color:#fff;padding:14px 0 26px}.dim{color:var(--dim);font-size:15px}.band .dim{color:#cdeae6}
+button,.btn{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:46px;padding:10px 20px;border:0;border-radius:14px;background:var(--gold);color:#2b1c00;cursor:pointer}
+button.q{background:var(--soft);color:var(--ink)}button.t{background:none;color:inherit;padding:8px 4px;text-decoration:underline;text-underline-offset:4px}button.r{background:none;color:var(--red);border:2px solid currentColor}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--red);outline-offset:2px}.band :focus-visible{outline-color:#fff}
+input,textarea{font-family:inherit;font-size:17px;line-height:1.3;width:100%;min-height:46px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}label{display:block;font-size:15px;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top{justify-content:space-between}
+.ar{direction:rtl;font-size:20px;line-height:1.75}.qr{direction:rtl;font:27px/2.15 'Amiri Quran',serif}
+.no{font:600 16px 'Baloo Bhaijaan 2'}.qf{font:22px/2 'Amiri Quran',serif}
+.hero{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}.hero svg{width:100%;display:block}.big{font-size:clamp(42px,9vw,72px);font-weight:700;line-height:1}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:16px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.tile{display:block;text-align:start;background:var(--soft);color:var(--ink);padding:12px 14px;border-radius:18px;min-height:124px;font-weight:400;position:relative}
+.tile b{display:block;font-size:25px;line-height:1.35}.tile span{display:block;font-size:14px;line-height:1.3}.tile .st{margin-top:8px;font-weight:600}
+.s1{background:light-dark(#dcecff,#1b3a55)}.s2{background:light-dark(#ffe0e5,#54212d)}.s3{background:light-dark(#fff0cc,#4d3a0c)}.s4{background:light-dark(#ffd982,#715109)}.s5{background:var(--gold);color:#2b1c00}
+.list>*{padding:14px 0;border-bottom:1px solid var(--line)}.list>*:last-child{border:0}
+.card{background:var(--soft);border-radius:20px;padding:18px}.card+.card{margin-top:12px}.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.kids .card{margin:0}
+.bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--line);margin:10px 0 6px}.bar i{display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}.steps div{border-top:6px solid #ffffff55;padding-top:6px;font-size:14px;line-height:1.25}.steps .on{border-color:var(--gold)}
+.opt{display:block;width:100%;text-align:start;margin-top:10px;background:var(--soft);color:var(--ink);font-weight:400}.opt[aria-pressed=true]{background:var(--gold);color:#2b1c00}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}dl div{background:var(--soft);border-radius:14px;padding:10px 14px}dt{font-size:22px;direction:rtl;text-align:right}dd{margin:0}
+details summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}
+dialog{border:0;padding:0;margin:auto;background:var(--bg);color:var(--ink);border-radius:24px;width:min(620px,calc(100vw - 24px));max-height:92vh}dialog::backdrop{background:#021b1bcc}.in{padding:22px}
+.rec{text-align:center}.rec .big{font-variant-numeric:tabular-nums;margin:18px 0}.live{color:var(--red);font-weight:700}audio{width:100%;margin:8px 0}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:14px;z-index:9;text-align:center}#toast:empty{display:none}
+#demo{background:var(--gold);color:#2b1c00;padding:8px 0;font-size:15px}#demo button{min-height:44px;padding:4px 14px;background:#fff8;font-size:15px}#demo button[aria-pressed=true]{background:#2b1c00;color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="demo" hidden></div><main id="app"><div class="band"><div class="w"><h1>Juz Amma jar</h1><p class="dim" style="margin-top:8px">Opening…</p></div></div></main>
+<dialog id="dlg"><div class="in" id="din"></div></dialog><div id="toast" role="status"></div>
+<script src="config.js"></script><script src="core.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
